@@ -95,6 +95,42 @@
         "multimodal AI",
         "authoring tools"
       ]
+    },
+    {
+      "id": "ai-summaries-steer-opinions",
+      "title": "Narratives and Perspectives: How AI Summaries Steer Users' Opinions and Engagement on Social Media",
+      "date": "2026-11-16",
+      "meta": "Govers et al. · 2026",
+      "summary": "Narrative summaries and percentage breakdowns of a discussion nudge readers towards the majority view.",
+      "tags": [
+        "AI summaries",
+        "social media",
+        "opinion dynamics"
+      ]
+    },
+    {
+      "id": "emergence-in-design-research",
+      "title": "Emergence as a Feature of Practice-based Design Research",
+      "date": "2026-11-22",
+      "meta": "Gaver et al. · DIS 2022",
+      "summary": "Design research as a voyage rather than a quest, and how to write about what was never planned.",
+      "tags": [
+        "research through design",
+        "emergence",
+        "research writing"
+      ]
+    },
+    {
+      "id": "conversations-with-myself-sketching",
+      "title": "Conversations with Myself: Sketching Workshop Experiences in Design Epistemology",
+      "date": "2026-11-22",
+      "meta": "DIS Pictorial",
+      "summary": "An autoethnographic account of a soma design workshop, told through sketching.",
+      "tags": [
+        "autoethnography",
+        "soma design",
+        "sketching"
+      ]
     }
   ],
   "recommendations": []
