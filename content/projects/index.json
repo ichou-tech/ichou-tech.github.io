@@ -1,6 +1,19 @@
 {
   "posts": [
     {
+      "id": "peeker",
+      "title": "Peeker",
+      "meta": "Research prototype · v2",
+      "summary": "Peeker is a research-through-design prototype that peeks inside an everyday black box: the scanner. Rather than explaining how scanning works, Peeker v2 turns the data returned during a real scan into unconventional images through four tools (reading, reverse, random and timed scan), making a familiar machine strange enough to explore. It is the subject of my DIS paper on playful interaction as a way to support self-directed exploration of, and reflection on, everyday technology.",
+      "tags": [
+        "research through design",
+        "scanner",
+        "playful interaction"
+      ],
+      "cover": "peeker/cover.webp",
+      "size": "pic"
+    },
+    {
       "id": "lookout",
       "title": "Lookout: Letting Everyday Objects Tell Their Own Stories through Branching Exploration with Multimodal LLMs",
       "meta": "Early prototype",

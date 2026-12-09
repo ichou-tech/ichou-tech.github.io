@@ -1,6 +1,6 @@
 # Peeker
 
-How does a machine come to know a physical image? Peeker is an ongoing research-through-design project on the processing that everyday scanners hide from us, from the first question to the prototype I'm building now.
+How does a machine come to know a physical image? This is a first-person Research through Design (RtD) study. Starting from observations in my everyday image-making practice, I explore the often-overlooked role of a familiar yet unfamiliar technological object, a scanner, in my digitization tasks. I began by examining a common paradigm of image digitization, which I call reproduction-oriented digitization: how its treatment of faithful reproduction as the sole and ultimate goal makes the machine less noticeable. With the initial aim of peeking inside this “black box,” I built Peeker. Through playful interaction, I tried to create a spontaneous exploration of a scanner, and the active reflection on human–machine relationships in everyday life.
 
 <section class="step">
 <p class="step-no">Step 1</p>
@@ -52,7 +52,7 @@ The scanning workflow is drawn as a series of rooms: Sampling, Geometry, Auto-ex
 
 ### Architecture
 
-![System architecture, from my notebook](peeker/architecture-notebook.webp)
+![Peeker v1: system architecture and interface](peeker/v1-architecture.webp)
 
 Peeker is made of two programs:
 
@@ -66,19 +66,49 @@ Peeker is made of two programs:
 
 ## What didn't work
 
-The first trial didn't go as hoped: too much was packed into one long and complex experience. I split the features apart and reorganised them into a design space, so that each idea can be explored on its own.
+I shared Peeker v1 with my partner, who, like me, used the scanner every day without knowing how it worked. My idealised design did not work as I had hoped. It showed me the asymmetry of information between designer and user, and a trap in my own perspective that I had not escaped even while being both.
+
+<div class="side">
+<img src="peeker/design-space-sketches.webp" alt="Design space sketches">
+<div>
+
+Looking back, v1 packed four separate intentions into one interface:
+
+1. **Digital images as bytes**, shown through the book that grows and shrinks.
+2. **The information machines keep from us**, shown through the discarded data in the waste basket.
+3. **Agency and control**: automation hands all processing to the machine, and parameters only appear to give us a choice. Peeker v1 stayed a companion window, unable to touch the black box itself.
+4. **The time of digitisation**: the machine has its own workflow, and an image depends on the hardware and the time it takes, not on the magic behind a Scan button.
+
+I separated them into independent points of departure for the next version.
+
+</div>
+</div>
+
+</section>
+
+<section class="step">
+<p class="step-no">Step 6</p>
+
+## Peeker v2
+
+v2 shifts from simulating and explaining how scanning works to using the actual data returned during a scan to make unconventional images. These images do not aim at faithful reproduction, so they stop being mere stand-ins for the original, and open up new ways of looking at a digital copy. Four tools turn the four intentions into concrete interactions:
+
+![Peeker v2: four tools](peeker/v2-tools.webp)
+
+- **Reading Scan**: the image comes back as a book of code, one page for every line the scanner reads. Open any page and read it back into an image.
+- **Reverse Scan**: you only get what the scanner throws away along the way.
+- **Random Scan**: the settings are drawn at random somewhere in the pipeline; you only see what comes out.
+- **Timed Scan**: a clock runs while the scanner reads. Press Stop whenever you like, and you get only what it had read by then.
 
 </section>
 
 <section class="step now">
-<p class="step-no">Step 6 · Now</p>
+<p class="step-no">Step 7 · Now</p>
 
-## Prototyping the design space
+## Writing it up
 
-I'm now sketching and prototyping different points of the design space.
+I'm finishing a paper on Peeker for DIS. It documents the failure of v1 in detail, treats it as a source of knowledge in first-person design research, and develops the four tools of v2 into more general design strategies for supporting self-directed exploration of, and reflection on, everyday technological objects.
 
-![Design space sketches](peeker/design-space-sketches.webp)
-
-In the meantime, the Observer is built. The next step is a first test with a real scanner, recording event logs to analyse how people interact with it.
+Next, I plan to put Peeker on GitHub.
 
 </section>

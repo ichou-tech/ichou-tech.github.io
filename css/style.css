@@ -311,3 +311,17 @@ a.sheet { cursor: pointer; }
 .doc .comments { margin-top: 2.6em; padding-top: 1.2em; border-top: 2px dashed rgba(59, 51, 44, .22); }
 .doc .comments h2 { margin: 0 0 .6em; }
 .doc .comments .giscus, .doc .comments .giscus-frame { width: 100%; }
+
+/* 详情页：左图右文（Markdown 里写 <div class="side"><img …><div> 正文 </div></div>） */
+.doc .side { display: flex; gap: 1.6em; align-items: flex-start; margin: 1em 0; }
+.doc .side > img { flex: 0 0 34%; width: 34%; margin-top: .3em; }
+.doc .side > div { flex: 1; min-width: 0; }
+.doc .side > div > :first-child { margin-top: 0; }
+@media (max-width: 760px) {
+  .doc .side { flex-direction: column; }
+  .doc .side > img { width: 60%; }
+}
+/* Record（时间线）：卡片里的小图贴着纸的下边（标签上方） */
+.papers.timeline .sheet .grow { display: flex; flex-direction: column; }
+.papers.timeline .sheet .grow > .cover { margin-top: auto; flex-shrink: 0; }
+.papers.timeline .sheet .grow > p, .papers.timeline .sheet .grow > ol { flex-shrink: 0; }

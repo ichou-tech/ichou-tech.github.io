@@ -5,24 +5,28 @@
       "id": "peeker",
       "title": "Peeker",
       "period": "Sep 2026 → now",
-      "meta": "Ongoing research",
+      "meta": "Ongoing research · DIS paper in progress",
       "stamp": "Now",
-      "size": "wider",
-      "summary": "How does a machine come to know a physical image? A research-through-design project on what everyday scanners decide for us.",
-      "steps": [
-        "Where do digital images come from?",
-        "Reading around",
-        "Scanning slowly",
-        "Peeker v1",
-        "What didn't work",
-        "Prototyping the design space"
-      ],
+      "summary": "How does a machine come to know a physical image? This is a first-person Research through Design (RtD) study.",
       "tags": [
         "research through design",
         "scanner",
         "digitisation"
       ],
-      "cover": "peeker/peeker-sketch.webp"
+      "cover": "peeker/scan-variants.webp"
+    },
+    {
+      "id": "hcai-day-2026",
+      "title": "HCAI Day 2026",
+      "period": "Nov 24, 2026",
+      "meta": "GT Human-centred AI · Sorbonne Université",
+      "summary": "A one-day meeting of the Human-centred AI working group of the GDR IHM in Paris, on generative AI as a creative medium, agency, and the frictions and power relations around AI.",
+      "tags": [
+        "human-centred AI",
+        "community",
+        "Paris"
+      ],
+      "cover": "hcai-day-2026/poster.webp"
     },
     {
       "id": "the-degenerative",
