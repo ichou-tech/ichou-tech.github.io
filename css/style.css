@@ -325,3 +325,13 @@ a.sheet { cursor: pointer; }
 .papers.timeline .sheet .grow { display: flex; flex-direction: column; }
 .papers.timeline .sheet .grow > .cover { margin-top: auto; flex-shrink: 0; }
 .papers.timeline .sheet .grow > p, .papers.timeline .sheet .grow > ol { flex-shrink: 0; }
+
+/* 置顶（index.json 里 "pinned": true）：正方形的纸，右上角钉一颗图钉 */
+.papers > li.pinned { position: relative; flex-direction: column; }
+.papers > li.pinned > .sheet { flex: none; aspect-ratio: 1; font-size: max(14px, calc(var(--k) * 19)); line-height: 1.45; }   /* 置顶的纸：宽度不变，变成正方形 */
+.papers > li.pinned .sheet h3 { margin-top: 0; }
+.papers > li > .pin {
+  position: absolute; z-index: 3; right: calc(var(--k) * 6); top: calc(var(--k) * -4);
+  width: max(34px, calc(var(--k) * 56)); aspect-ratio: 1; transform: rotate(14deg); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24.5 27.5 L27 45' stroke='%233b332c' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M12.5 26.2c2.4 3.4 20.3 3.1 23.3-.4 1.6-2-1.8-4.4-4.6-5.2l-.9-9.2c2.2-.8 3.6-2.6 2.9-4.3-1-2.6-17.3-2.5-18.4.2-.6 1.6.9 3.3 3.1 4.1l-.5 9.3c-3 .9-6.3 3.4-4.9 5.5z' fill='%23e2574c' stroke='%233b332c' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20.2 11.5l-.4 8.6' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}

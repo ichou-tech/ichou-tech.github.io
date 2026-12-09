@@ -1,0 +1,95 @@
+/* 日记本（blog/diary.html）：点阵笔记本做背景，每天一张便签 */
+@font-face {
+  font-family: "Caveat"; font-weight: 400 700; font-display: swap;
+  src: url(../assets/fonts/caveat-latin.woff2) format("woff2");
+}
+.ip-diary { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+/* 笔记本：保持原图比例，尽量大，放在页眉下面 */
+.notebook {
+  position: relative; flex: 1; min-height: 0;
+  container-type: size;
+  margin: calc(var(--u) * 4) calc(max(108px, var(--u) * 211) + var(--u) * 6) calc(var(--u) * 24) calc(var(--u) * 30);
+}
+.notebook::before {
+  content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: min(100cqw, 100cqh * 1236 / 896); aspect-ratio: 1236 / 896;
+  background: url(../assets/page/notebook.webp) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .12));
+  animation: drop .55s cubic-bezier(.3,1.4,.5,1) both .1s;
+}
+/* 能滚动的部分：只在纸面上（避开黑色封皮和底下的页码） */
+.nb-scroll {
+  --bw: min(100cqw, 100cqh * 1236 / 896);
+  position: absolute; z-index: 1;
+  left: calc(50% - var(--bw) / 2 + var(--bw) * .045);
+  width: calc(var(--bw) * .915);
+  top: calc(var(--bw) * 896 / 1236 * .035);
+  height: calc(var(--bw) * 896 / 1236 * .885);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 0 calc(var(--bw) * .012);
+  font-size: calc(var(--bw) * .016);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 2.5%, #000 95%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 2.5%, #000 95%, transparent);
+}
+.nb-empty { font-family: "Caveat", var(--font); font-size: 2.2em; text-align: center; margin-top: 3em; color: var(--ink-soft); }
+
+.month { padding: 1.2em 0 1.6em; }
+.month h2 {
+  font-family: "Caveat", var(--font); font-weight: 700; font-size: 3em; line-height: 1;
+  margin: 0 0 .25em .1em; color: #e2574c;
+}
+.month h2 small { font-size: .55em; color: var(--ink-soft); font-weight: 500; }
+.week, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.1em 1.4em; }
+.week { margin-bottom: .5em; }
+.week span { font-family: "Caveat", var(--font); font-size: 1.6em; text-align: center; color: var(--ink-soft); }
+
+.cell { aspect-ratio: 1; position: relative; }
+/* 没写日记的日子：只有铅笔写的小日期 */
+.cell.blank > span { position: absolute; left: .5em; top: .2em; font-family: "Caveat", var(--font); font-size: 1.7em; color: rgba(59, 51, 44, .3); }
+/* 便签 */
+.note {
+  border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--ink);
+  background: #fff;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .08), 2px 5px 8px -3px rgba(0, 0, 0, .25);
+  border-radius: 1px 1px 3px 14px / 1px 1px 3px 8px;      /* 左下角微微翘起 */
+  animation: stick .45s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i, 0) * 35ms + 200ms);
+}
+.note::before {   /* 顶上一截胶带 */
+  content: ""; position: absolute; left: 50%; top: -.55em; width: 42%; height: 1.1em; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(226, 95, 81, .88);   /* 和 Blog 标题一样的红 */
+}
+.note > span { position: absolute; left: .35em; top: .05em; font-family: "Caveat", var(--font); font-weight: 700; font-size: 2.9em; line-height: 1; }
+.note:hover { animation: paper-hop .45s ease-in-out; }
+.note.jiggle { animation: jiggle .4s ease-in-out; }
+.note:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+@keyframes stick { from { opacity: 0; transform: translateY(-12px) rotate(calc(var(--r, 0deg) - 6deg)) scale(1.1); } }
+
+/* 点开：一张大便签 */
+.note-open { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(40, 32, 26, .28); animation: page-in .2s ease-out both; }
+.note-open[hidden] { display: none; }
+.note.big {   /* 日记很长：便签变成一张高高的大便签，正文在里面上下滚 */
+  position: relative; cursor: default; transform: rotate(-.6deg);
+  width: min(780px, 92vw); height: min(88vh, 960px);
+  padding: 2.2em 2.4em 1.2em; font-size: max(15px, calc(var(--k) * 19)); line-height: 1.7;
+  display: flex; flex-direction: column; text-align: left;
+  animation: pop-in .35s cubic-bezier(.3,1.5,.5,1) both;
+}
+.note.big::before { width: 30%; top: -.7em; height: 1.4em; }
+.note-date { font-family: "Caveat", var(--font); font-weight: 700; font-size: 2.2em; line-height: 1; margin-bottom: .4em; }
+.note-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding-right: .6em; padding-bottom: 1.2em;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2em), transparent); }
+.note-body p { margin: 0 0 .6em; }
+.note-body ul, .note-body ol { margin: 0 0 .6em; padding-left: 1.2em; }
+.note-body img { border-radius: 4px; }
+.note-close { position: absolute; right: .5em; top: .2em; border: 0; background: none; font: inherit; font-size: 1.8em; line-height: 1; cursor: pointer; color: var(--ink-soft); }
+.note-close:hover { color: #e2574c; }
+
+/* 手机竖屏：笔记本宽度占满，格子小一点 */
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  .ip-diary { height: auto; min-height: 100vh; overflow: visible; padding-bottom: 130px; }
+  .notebook { container-type: normal; margin: 10px 10px 0; background: #f3eee2 url(../assets/page/notebook-page.webp) 0 0 / 100% auto repeat-y; box-shadow: 0 0 0 6px #232020, 0 6px 14px rgba(0,0,0,.15); border-radius: 10px; padding: 14px 16px; }
+  .notebook::before { display: none; }
+  .nb-scroll { position: static; width: auto; height: auto; overflow: visible; padding: 0; font-size: 7px; -webkit-mask-image: none; mask-image: none; }
+  .week, .grid { gap: .8em .7em; }
+}

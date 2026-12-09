@@ -1,8 +1,20 @@
 {
   "posts": [
-    { "id": "attention", 
-      "title": "Attention is all you need, and attention is all you've lost", 
-      "date": "2026-11-11", "summary": "We're talking to AI in a strange way, aren't we? In this essay, I want to talk about where all our attention has gone.", 
-      "tags": ["Humain AI Interacation"] }
+    {
+      "id": "diary",
+      "title": "Diary",
+      "pinned": true,
+      "summary": "This is my diary, where I keep my daily work summaries and strange ideas (if I keep it up diligently enough).",
+      "href": "diary.html"
+    },
+    {
+      "id": "attention",
+      "title": "Attention is all you need, and attention is all you've lost",
+      "date": "2026-11-11",
+      "summary": "We're talking to AI in a strange way, aren't we? In this essay, I want to talk about where all our attention has gone.",
+      "tags": [
+        "Humain AI Interacation"
+      ]
+    }
   ]
 }

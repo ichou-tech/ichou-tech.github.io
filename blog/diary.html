@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diary · Xinyi Chen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌳</text></svg>">
+  <link rel="stylesheet" href="../css/style.css?v=1121">
+  <link rel="stylesheet" href="../css/diary.css?v=1">
+</head>
+<body data-module="blog" data-root="../">
+  <!-- 日记本：每天一张便签。日记放在 content/diary/，见 README「写一篇日记」 -->
+  <main class="ip-diary">
+    <div class="notebook">
+      <div class="nb-scroll" id="diary" aria-label="Diary"></div>
+    </div>
+  </main>
+  <div class="note-open" id="note-open" hidden>
+    <article class="note big" role="dialog" aria-modal="true" aria-labelledby="note-date">
+      <button type="button" class="note-close" aria-label="Close">×</button>
+      <div class="note-date" id="note-date"></div>
+      <div class="note-body" id="note-body"></div>
+    </article>
+  </div>
+  <script src="../js/sound.js?v=1121"></script>
+  <script src="../js/common.js?v=1121"></script>
+  <script src="../js/marked.min.js"></script>
+  <script src="../js/diary.js?v=1"></script>
+</body>
+</html>

@@ -40,7 +40,7 @@
       const sum = p.summary ? (show && p.summary.startsWith(p.title) ? `<p><strong>${esc(p.title)}</strong>${esc(p.summary.slice(p.title.length))}</p>` : `<p>${esc(p.summary)}</p>`) : '';
       const open = link ? `<a class="sheet paper" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>` : '<div class="sheet paper">';
       return `
-      <li style="--i:${start + i}"${p.size ? ` class="${esc(p.size)}"` : ''}>${open}
+      <li style="--i:${start + i}"${p.size || p.pinned ? ` class="${esc([p.size, p.pinned && 'pinned'].filter(Boolean).join(' '))}"` : ''}>${p.pinned ? '<span class="pin" aria-hidden="true"></span>' : ''}${open}
         ${show ? img : ''}
         ${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}
         ${p.date || p.period ? `<div class="date">${esc(p.period || p.date)}</div>` : ''}
@@ -53,7 +53,8 @@
     }).join(''));
   }
 
-  const sortByDate = (a) => [...(a || [])].sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+  // "pinned": true 的条目固定排在最前面（纸上有一颗图钉）
+  const sortByDate = (a) => [...(a || [])].sort((x, y) => (!!y.pinned - !!x.pinned) || String(y.date || '').localeCompare(String(x.date || '')));
 
   window.Content = {
     // 列表页：Content.list('blog', '#posts', 'post.html')
