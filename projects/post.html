@@ -16,6 +16,7 @@
   <script src="../js/common.js?v=1122"></script>
   <script src="../js/marked.min.js"></script>
   <script src="../js/content.js?v=1122"></script>
-  <script>Content.post("projects", "#article");</script>
+  <script src="../js/comments.js?v=1122"></script>
+  <script>Content.post("projects", "#article").then((id) => id && Comments.mount("#article", "projects/" + id));</script>
 </body>
 </html>
