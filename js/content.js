@@ -38,18 +38,23 @@
       const img = p.cover ? `<img class="cover" src="${esc(/^https?:|^\//.test(p.cover) ? p.cover : `${root}content/${type}/${p.cover}`)}" alt="" loading="lazy" draggable="false">` : '';
       // 简介以项目名开头时，把名字加粗
       const sum = p.summary ? (show && p.summary.startsWith(p.title) ? `<p><strong>${esc(p.title)}</strong>${esc(p.summary.slice(p.title.length))}</p>` : `<p>${esc(p.summary)}</p>`) : '';
-      const open = link ? `<a class="sheet paper" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>` : '<div class="sheet paper">';
+      // 外部链接：index.json 里的 "demo"（试玩）和 "github"
+      const gh = [[p.demo, 'Try it ↗'], [p.github, 'GitHub ↗']].filter(([u]) => u).map(([u, t]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('');
+      const links = gh ? `<div class="gh">${gh}</div>` : '';
+      const split = link && links;                       // 纸上还有别的链接：整张纸由 “Read →” 撑开来点（链接里不能再套链接）
+      const cls = [p.size, p.pinned && 'pinned'].filter(Boolean).join(' ');
+      const open = split ? '<div class="sheet paper linked">' : link ? `<a class="sheet paper" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>` : '<div class="sheet paper">';
       return `
-      <li style="--i:${start + i}"${p.size || p.pinned ? ` class="${esc([p.size, p.pinned && 'pinned'].filter(Boolean).join(' '))}"` : ''}>${p.pinned ? '<span class="pin" aria-hidden="true"></span>' : ''}${open}
+      <li style="--i:${start + i}"${cls ? ` class="${esc(cls)}"` : ''}>${p.pinned ? '<span class="pin" aria-hidden="true"></span>' : ''}${open}
         ${show ? img : ''}
         ${p.stamp ? `<span class="stamp">${esc(p.stamp)}</span>` : ''}
         ${p.date || p.period ? `<div class="date">${esc(p.period || p.date)}</div>` : ''}
         <h3>${esc(p.title)}</h3>
         ${p.meta ? `<div class="meta">${esc(p.meta)}</div>` : ''}
-        <div class="grow">${sum}${p.steps ? `<ol class="steps">${p.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}${show ? '' : img}</div>
+        <div class="grow">${sum}${p.steps ? `<ol class="steps">${p.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}${links}${show ? '' : img}</div>
         ${tags(p.tags)}
-        ${link ? `<div class="more">${ext ? 'Open ↗' : 'Read →'}</div>` : ''}
-      ${link ? '</a>' : '</div>'}${p.period ? `<span class="when">${esc(p.period)}</span>` : ''}</li>`;
+        ${split ? `<div class="more"><a class="read" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${ext ? 'Open ↗' : 'Read →'}</a></div>` : link ? `<div class="more">${ext ? 'Open ↗' : 'Read →'}</div>` : ''}
+      ${link ? (split ? '</div>' : '</a>') : '</div>'}${p.period ? `<span class="when">${esc(p.period)}</span>` : ''}</li>`;
     }).join(''));
   }
 

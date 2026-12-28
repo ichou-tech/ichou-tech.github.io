@@ -139,7 +139,7 @@ body.home.leaving { animation: fade-out .3s ease-in forwards; }
 /* 纸：用 border-image 把四个角（含右下角的卷角）保持原样，只拉伸中间，所以纸可以变宽变高而不变形 */
 .paper {
   border: 0 solid transparent;   /* 纸的边框图画在 padding 区域里，不占文字的位置 */
-  border-image: url(../assets/page/paper.webp) 22 84 104 22 fill / calc(var(--k) * 22) calc(var(--k) * 84) calc(var(--k) * 104) calc(var(--k) * 22) round;
+  border-image: url(../assets/page/paper.webp?v=1122) 22 88 104 22 fill / calc(var(--k) * 22) calc(var(--k) * 88) calc(var(--k) * 104) calc(var(--k) * 22) round;
   padding: calc(var(--k) * 46) calc(var(--k) * 38) calc(var(--k) * 64) calc(var(--k) * 40);
 }
 
@@ -267,7 +267,10 @@ a.sheet { cursor: pointer; }
   .papers { margin-right: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding: 12px 16px 0; overflow: visible; }
   .papers > li { height: auto; aspect-ratio: auto; min-width: 0; min-height: 300px; }
   .sheet .grow { overflow: visible; }
-  .doc { padding: 34px 66px 80px 30px; }
+  .doc { padding: 34px 36px 80px 30px; font-size: 10px; line-height: 1.7; }
+  .doc .tags { font-size: 12.5px; }   /* 标签不跟着正文缩到看不清 */
+  .doc p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 3; }   /* 手机上正文两边对齐，长单词自动断字 */
+  .doc h1 { font-size: 1.4em; } .doc h2 { font-size: 1.2em; } .doc h3 { font-size: 1.05em; }   /* 手机上标题别太大 */
 }
 
 /* ================= 减少动态效果（系统设置） ================= */
@@ -306,6 +309,14 @@ a.sheet { cursor: pointer; }
   .papers.timeline > li, .papers.timeline > li.wide, .papers.timeline > li.wider { aspect-ratio: auto; min-width: 0; padding-bottom: 40px; }
   .papers.timeline .sheet .cover { max-height: 180px; }
 }
+
+/* 卡片上的试玩、GitHub 链接（index.json 里 "demo"、"github"）：放在简介下面；点纸上其他地方仍然是 Read */
+.gh { display: flex; flex-wrap: wrap; gap: 0 .95em; position: relative; z-index: 1; width: fit-content; font-size: .82em; }
+.gh a { color: #e2574c; text-decoration: none; white-space: nowrap; }
+.gh a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sheet.linked { position: relative; cursor: pointer; }
+.sheet .read { color: inherit; text-decoration: none; }
+.sheet .read::after { content: ""; position: absolute; inset: 0; }
 
 /* 博客文章下面的评论区（js/comments.js） */
 .doc .comments { margin-top: 2.6em; padding-top: 1.2em; border-top: 2px dashed rgba(59, 51, 44, .22); }

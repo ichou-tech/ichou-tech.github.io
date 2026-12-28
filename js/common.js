@@ -128,14 +128,15 @@
     }, { passive: false });
   });
 
-  // 文字纸（不是可点的卡片）：屏幕矮、字放不下时，整张纸的字一起缩小（最小 72%），还不行就让这张纸里面可以滚动
-  const fitSheets = () => document.querySelectorAll('.papers section.sheet').forEach((s) => {
+  // 文字纸和 Projects 卡片：屏幕矮、字放不下时，整张纸的字一起缩小（最小 72%），还不行就让这张纸里面可以滚动
+  const fitSheets = () => document.querySelectorAll('.papers section.sheet, .papers.showcase .sheet').forEach((s) => {
+    const li = s.parentElement;
     const g = s.querySelector('.grow');
     if (!g) return;
     let f = 1;
-    s.style.setProperty('--fit', f); g.classList.remove('scroll');
+    li.style.setProperty('--fit', f); g.classList.remove('scroll');
     if (getComputedStyle(g).overflow === 'visible') return;           // 手机竖排时不用缩
-    while (g.scrollHeight > g.clientHeight + 1 && f > 0.72) { f = +(f - 0.04).toFixed(2); s.style.setProperty('--fit', f); }
+    while (g.scrollHeight > g.clientHeight + 1 && f > 0.72) { f = +(f - 0.04).toFixed(2); li.style.setProperty('--fit', f); }
     if (g.scrollHeight > g.clientHeight + 1) g.classList.add('scroll');
   });
   let fitT;
@@ -143,6 +144,7 @@
   window.addEventListener('resize', fitSoon);
   window.addEventListener('load', fitSoon);
   if (document.fonts) document.fonts.ready.then(fitSoon);
+  document.querySelectorAll('.papers').forEach((row) => new MutationObserver(fitSoon).observe(row, { childList: true }));   // 卡片是后来才加载的
   fitSoon();
 
   document.addEventListener('keydown', (e) => {
@@ -158,7 +160,8 @@
     if (url.origin !== location.origin || (url.hash && url.pathname === location.pathname)) return;
     e.preventDefault();
     Sound.click(mod);
-    if (a.classList.contains('sheet')) { play(a, 'jiggle'); setTimeout(() => leaveTo(url.href, 300), 300); }
+    const card = a.matches('.sheet, .read') && a.closest('.sheet');
+    if (card) { play(card, 'jiggle'); setTimeout(() => leaveTo(url.href, 300), 300); }
     else leaveTo(url.href, 300);
   });
 
@@ -166,7 +169,7 @@
 
   // ---------- 纸张悬停：跳一下 + 提示音 ----------
   document.addEventListener('pointerover', (e) => {
-    const c = e.target.closest('a.sheet');
+    const c = e.target.closest('a.sheet, .sheet.linked');
     if (c && !c.contains(e.relatedTarget)) { play(c, 'wobble'); Sound.hover(mod); }
   });
 })();

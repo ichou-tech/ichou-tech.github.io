@@ -11,32 +11,24 @@
         "playful interaction"
       ],
       "cover": "peeker/cover.webp",
-      "size": "pic"
+      "size": "pic",
+      "href": "../research/post.html?id=peeker"
     },
     {
       "id": "lookout",
-      "title": "Lookout: Letting Everyday Objects Tell Their Own Stories through Branching Exploration with Multimodal LLMs",
-      "meta": "Early prototype",
-      "summary": "LookOut is a multimodal tracing tool that turns a photo of an everyday object into a branching investigation of where it came from. Every statement is labelled as readable, checkable, inferred or a dead end, so the AI's certainty is visible rather than assumed. I use it to ask whether layered, explorable provenance makes people more curious, and more willing to verify what an AI tells them.",
+      "title": "LookOut: How much of the world can we discover through the things around us?",
+      "meta": "Demo",
+      "summary": "LookOut combines multimodal large language models, searches of public records and interactive data visualisation. Starting with a photograph, it identifies objects and picks out details visible on their surfaces, such as brand names, model numbers, barcodes and certification marks. It uses these details as clues for further searches and arranges what it finds into a map you can explore in any order.",
       "tags": [
-        "multimodal AI",
-        "more-than-human design",
-        "Non-linear LLM"
+        "playful data visualisation",
+        "non-linear AI interaction",
+        "curiosity-driven exploration"
       ],
       "cover": "lookout/cover.webp",
       "size": "pic",
-      "href": "post.html?id=lookout"
-    },
-    {
-      "id": "last-war",
-      "title": "LastWar",
-      "meta": "In progress · working build",
-      "summary": "LastWar is a card-swiping game in which six factions, each an independent AI agent, bring you dilemmas that no one wrote in advance. You answer left or right from a god's-eye view, trying to postpone the Third World War for as long as possible. It is an experiment in emergent narrative, where the story is negotiated between the player and the agents instead of being authored.",
-      "tags": [
-        "game",
-        "multi-agent",
-        "emergent narrative"
-      ]
+      "href": "post.html?id=lookout",
+      "demo": "https://chenyishu2024-stack.github.io/lookout/",
+      "github": "https://github.com/chenyishu2024-stack/lookout"
     },
     {
       "id": "dither-loupe",
@@ -100,6 +92,17 @@
       ],
       "cover": "pangdans-adventure/cover.webp",
       "size": "pic"
+    },
+    {
+      "id": "last-war",
+      "title": "LastWar",
+      "meta": "In progress · working build",
+      "summary": "LastWar is a card-swiping game in which six factions, each an independent AI agent, bring you dilemmas that no one wrote in advance. You answer left or right from a god's-eye view, trying to postpone the Third World War for as long as possible. It is an experiment in emergent narrative, where the story is negotiated between the player and the agents instead of being authored.",
+      "tags": [
+        "game",
+        "multi-agent",
+        "emergent narrative"
+      ]
     }
   ],
   "layout": "showcase"
