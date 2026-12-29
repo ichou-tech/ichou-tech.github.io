@@ -173,3 +173,16 @@
     if (c && !c.contains(e.relatedTarget)) { play(c, 'wobble'); Sound.hover(mod); }
   });
 })();
+
+/* ---------- 浏览量统计（GoatCounter，不用 cookie）----------
+ * 后台：https://ichou.goatcounter.com   换账号代号时只改下面的 CODE；留空 '' 就关闭统计。
+ * 本地预览（localhost 或直接双击打开）不会计数。 */
+(function () {
+  const CODE = 'ichou';
+  if (!CODE) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.goatcounter = `https://${CODE}.goatcounter.com/count`;
+  s.src = 'https://gc.zgo.at/count.js';
+  document.body.appendChild(s);
+})();
